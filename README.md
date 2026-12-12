@@ -13,7 +13,7 @@
 
 ## 项目特点
 
-- 以 Hugo Extended 构建，主题固定为 OINK 1.9.0。
+- 以 Hugo Extended 构建，主题固定为 OINK 1.9.1。
 - 提供结构对齐的中英文内容、离线全文检索、命令面板与明暗主题，以及 Paper、Slate、GitHub、Ink、News、Terminal 六种风格切换。
 - 为正文生成 Markdown 输出，为首页生成 `llms.txt`，并为章节页提供打印与页面动作。
 - 采用“结构同构”方法，把宗教概念映射为可操作的 AI Agent 工程概念。
