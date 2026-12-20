@@ -217,7 +217,7 @@ while True:
 
 **工程详解**
 
-这三条可以借作 Agent 的运行时原则，下面的工程对应都是类比。
+这三条可以借作 Agent 的运行时原则。
 
 **无相**不是“不感知 structure”，而是“**于相而离相**”——感知 structure，但不把 structure 当作本体。翻译成 Agent 语言：你的 observation 有 schema，但你的决策不应该被 schema 锁死。一个只会按照预设 schema 行动的 Agent，遇到 schema 之外的情况会崩溃。一个真正 robust 的 Agent 使用 schema 作为输入语言，但它的推理可以跳出 schema。
 
