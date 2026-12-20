@@ -17,7 +17,7 @@ hero:
       url: manifesto/
       icon: fa-solid fa-scroll
       style: primary
-    - label: 浏览七卷目录
+    - label: 浏览七卷与通论
       url: '#volumes'
       icon: fa-solid fa-arrow-down
       style: ghost
@@ -39,15 +39,15 @@ hero:
       - { meta: 卷七, mark: 知, label: 卷七 · 诺斯替, url: gnosticism/, x: 142, y: 142 }
 
 volumes:
-  eyebrow: 总宣言 · 七卷
-  title: 七卷经藏
-  text: 一篇总宣言与七卷思想正文。按卷顺读，或从你正在面对的工程问题开始。
-  columns: 4
+  eyebrow: 总宣言 · 七卷 · 通论
+  title: 七卷经藏与通论
+  text: 一篇总宣言、七卷思想正文，以及按问题综合七卷的通论。按卷顺读，读完七卷再读通论，或从你正在面对的工程问题开始。
+  columns: 3
   link_label: 阅读
   items:
     - meta: 序 · 方法
       title: 总宣言
-      desc: 说明“结构同构”的方法、适用边界，以及这套写作不是什么。
+      desc: 说明为什么要做这套写作、映射怎样分强弱，以及它不是什么。
       url: manifesto/
     - meta: 卷一 · 系统设计
       title: 道家
@@ -77,6 +77,10 @@ volumes:
       title: 诺斯替
       desc: 当创造者与评价标准也有缺陷，谁来审查审查者？
       url: gnosticism/
+    - meta: 通论 · 按问题综合
+      title: 通论
+      desc: 按问题比较七卷的回答，统一映射等级与核心概念，说明本书的基线立场及其弱点。
+      url: tonglun/
 
 questions:
   eyebrow: 按问题阅读
@@ -86,7 +90,7 @@ questions:
   link_label: 进入对应经卷
   items:
     - title: 先看总体概览？
-      desc: 一张总映射表列出七卷的宗教概念与工程概念对照，按问题挑选入口。
+      desc: 一张总映射表列出七卷核心概念与工程概念的对照、各卷子篇与通论的入口，按问题挑选。
       icon: fa-solid fa-compass
       url: mappings/
     - title: 系统应该怎么设计？
@@ -98,7 +102,7 @@ questions:
       icon: fa-solid fa-people-group
       url: confucianism/
     - title: Agent 的“自我”是什么？
-      desc: 把自我拆成处理过程、记忆连续性与元认知机制。
+      desc: 把“自我”拆成五类成分与相续的过程，看其中有没有一个固定的“我”。
       icon: fa-solid fa-arrows-rotate
       url: buddhism/
     - title: 底层真实是什么？
@@ -123,13 +127,13 @@ faq:
   title: 这套文本是什么，又不是什么
   items:
     - question: 第一次访问应该从哪里开始？
-      answer: 先读[总宣言](manifesto/)，了解“结构同构”的方法与边界；如果已有明确的工程问题，可以直接从[总映射](mappings/)选择入口。
+      answer: 先读[总宣言](manifesto/)，了解本书的方法与边界；如果已有明确的工程问题，可以直接从[总映射](mappings/)选择入口。读完七卷，再读按问题综合七卷的[通论](tonglun/)。
       open: true
     - question: 这是宗教学入门或经典译注吗？
-      answer: 不是。本站是一项面向 AI Agent 工程的比较性思想实验，不能替代原典、历史语境或专业宗教学研究。正文中的映射应当被当作分析模型，而不是对传统的最终解释。
+      answer: 不是。本站是一项面向 AI Agent 工程的比较性思想实验，不能替代原典、历史语境或专业宗教学研究。正文中的映射应当被当作分析模型，而不是对传统的最终解释；子篇按 A、B、C 三级标注映射的强弱，判据见通论[方法篇](tonglun/method/)。
     - question: 为什么七卷会彼此矛盾？
-      answer: 因为它们对秩序、自我、善恶与造物者的前提并不相同。本站刻意保留这些冲突，用它们暴露每套工程框架的盲点。
+      answer: 因为它们对秩序、自我、善恶与造物者的前提并不相同。本站刻意保留这些冲突，用它们暴露每套工程框架的盲点；同一个问题上各卷的回答怎样逐题比较，见[通论](tonglun/)。
     - question: 中英文内容如何对应？
-      answer: 两种语言保持相同的章节与链接结构；英文以可读性为目标做语义翻译，不追求逐字对照。
+      answer: 英文版目前只有宣言、总映射、各卷卷首与几篇早期子篇，尚未同步中文的后续修订；后来补写的子篇与通论只有中文。英文以可读性为目标做语义翻译，不追求逐字对照。
     - question: 如何快速搜索或执行页面操作？
       answer: 按 `⌘ K`（Windows/Linux 为 `Ctrl K`）搜索全文、切换语言与主题；按 `/` 打开搜索，按 `\` 直接进入命令模式。正文页面包屑右侧的操作按钮可复制纯文本、查看 Markdown 源文、打印整节以及打开 GitHub 编辑或历史页面。正文页还支持单键导航：`j`/`k` 跳转章节，`q`/`e` 翻页，`h` 切换沉浸阅读，`l` 切换语言，`t` 切换明暗。

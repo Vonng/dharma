@@ -134,7 +134,7 @@ weight: 50
 
 维摩诘扮演的就是这个角色：他不是某个领域的专家，他是每个专家的“盲区揭示者”。在工程上这对应一种罕见但至关重要的 role：**系统性审查员**——不懂比任何一个专家更深，但知道每个专家的 frame 之外还有什么。
 
-这种角色很难自动化。当下的 auto-GPT 式架构缺的恰恰是这个。
+这种角色很难自动化。AutoGPT 式的自主循环架构缺的恰恰是这个。
 
 ---
 
@@ -268,7 +268,7 @@ weight: 50
 
 **1. Context distillation。** 与其把原始对话历史全部塞进 context，不如让一个 summarizer 在适当的时机把它压缩成一个密度更高的表征。极端情况下，一段 10K token 的对话可以被压成 500 token 的“本质摘要”。从 attention 的角度，后者比前者对下游决策更有效——因为它去掉了冗余，attention 不会被稀释。
 
-**2. KV-cache compression。** 一个正在被积极研究的方向。同样的信息，在 KV-cache 里可以用更少的向量 encode。最新的一些方法可以在 4x 压缩下几乎无损。这就是技术层面的“芥子纳须弥”。
+**2. KV-cache compression。** 一个正在被积极研究的方向。同样的信息，在 KV-cache 里可以用更少的向量 encode。有研究报告在数倍压缩下损失很小。这就是技术层面的“芥子纳须弥”。
 
 **3. Semantic memory vs episodic memory 的分层。** Episodic memory 保留 raw sequence（高信息量但大体积），semantic memory 保留抽取的 structured fact（低信息量但小体积）。Agent 在处理当下问题时，大部分时候只需要 semantic memory——episodic 只在需要精确溯源时才召回。这是一个典型的“须弥与芥子”切换。
 
@@ -353,7 +353,7 @@ weight: 50
 
 几个具体展开：
 
-**1. Hard negative mining。** 在 embedding model 训练里，最有价值的数据不是随机负例，是“看起来像正例但其实是负例”的 hard negative。Agent 训练同理——最有价值的 trajectory 不是顺利完成的 trajectory，是“几乎失败”的 trajectory。OpenAI 的 o1 / o3 系列在 reasoning 能力上的跳跃，很大程度上来自对这类 near-failure trajectory 的集中训练。
+**1. Hard negative mining。** 在 embedding model 训练里，最有价值的数据不是随机负例，是“看起来像正例但其实是负例”的 hard negative。Agent 训练同理——最有价值的 trajectory 不是顺利完成的 trajectory，是“几乎失败”的 trajectory。以强化学习训练推理能力时，常见做法是优先选用模型时对时错、处在能力边界上的题目，因为全对或全错的题目几乎不提供学习信号。
 
 **2. Adversarial robustness 不能靠 clean data 训练。** 你必须让 agent 见过 adversarial input 才能抵抗。但这里维摩诘 principle 比常见理解更深一层：**不是让 agent 在 adversarial input 上学会 defense，而是让 agent 把 adversarial input 当作一种正常输入来处理。** 这两者有细微但关键的差别——前者是 agent 学会识别和特殊处理 adversarial input（“这是攻击，我要警觉”），后者是 agent 的 default processing 本身就是鲁棒的（不需要区分“正常 vs 攻击”）。
 
@@ -443,7 +443,7 @@ weight: 50
 
 一个维摩诘式的 agent 会识别到“**我的 confidence 在这里低于阈值**”，并且——关键——**不用这个低 confidence 的 response 来占位**。它的正确响应是：“这超出了我能可靠回答的范围”——或者更维摩诘式的，直接停止 generation，让用户意识到“这里没有答案”本身就是一个重要信号。
 
-当下的 calibration 研究在做的就是这件事。但绝大多数 frontier model 仍然严重 over-confident——它们被训练成“任何问题都要给个答案”，这在本质上违反维摩诘 principle。
+Calibration 研究做的就是这件事。模型常宁猜不答，原因之一是多数评测只计对错，答“不知道”得零分，猜反而划算（Kalai 等 2025）。这违反维摩诘 principle。
 
 ---
 

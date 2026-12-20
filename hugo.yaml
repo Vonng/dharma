@@ -41,7 +41,7 @@ languages:
           commands:
             - id: master_map
               title: 按工程问题浏览
-              description: 从七个 Agent 工程问题进入对应经卷
+              description: 从十个 Agent 工程问题进入对应经卷与通论
               url: mappings/
               icon: fa-solid fa-compass
               keywords: [工程问题, 总映射, 导览]
@@ -106,7 +106,7 @@ languages:
           weight: 60
           params:
             icon: fa-solid fa-shield-halved
-            description: 永续安全与对齐
+            description: 安全对抗与持续守夜
         - name: 卷七 · 诺斯替
           identifier: volume-gnosticism
           parent: mappings
@@ -115,6 +115,14 @@ languages:
           params:
             icon: fa-solid fa-magnifying-glass
             description: 标准、训练者与元审计
+        - name: 通论
+          identifier: tonglun
+          parent: mappings
+          pageRef: /tonglun
+          weight: 80
+          params:
+            icon: fa-solid fa-scale-balanced
+            description: 按问题综合七卷
   en:
     label: English
     locale: en-US
