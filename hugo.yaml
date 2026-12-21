@@ -240,7 +240,7 @@ markup:
     noClasses: false
   tableOfContents:
     startLevel: 2
-    endLevel: 4
+    endLevel: 2
 
 params:
   description: 赛博经藏，关于古老智慧与 AI Agent 的七重映射。
